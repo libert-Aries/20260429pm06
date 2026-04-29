@@ -74,18 +74,20 @@ class MemoryCurve:
         if not ReviewRating.is_valid(rating):
             raise ValueError(f"Invalid rating: {rating}. Must be 1-4.")
         
-        progress.review_count += 1
-        progress.last_review_time = now
-        
-        if rating >= ReviewRating.GOOD:
-            progress.correct_count += 1
+        current_review_count = progress.review_count
         
         new_interval, new_ease = MemoryCurve.calculate_interval(
             current_interval=progress.interval,
             ease_factor=progress.ease_factor,
             rating=rating,
-            review_count=progress.review_count
+            review_count=current_review_count
         )
+        
+        progress.review_count += 1
+        progress.last_review_time = now
+        
+        if rating >= ReviewRating.GOOD:
+            progress.correct_count += 1
         
         progress.interval = new_interval
         progress.ease_factor = new_ease

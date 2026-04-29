@@ -104,7 +104,7 @@ class VocabImporter:
                 english = match.group(1).strip()
                 rest = match.group(2).strip()
                 
-                phonetic_match = re.search(r'(\[.+?\]|\/.+?\/', rest)
+                phonetic_match = re.search(r'(\[.+?\]|\/.+?\/)', rest)
                 phonetic = ""
                 chinese = rest
                 
